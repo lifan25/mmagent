@@ -25,17 +25,28 @@ knowledge/
 └── reports/      日后放方法差异、来源汇总与运行报告
 ```
 
-目前仅有说明和目录占位。没有新增提示词正文、医学规则、MLN 代码或核查实现；成员根据原文和来源填写。
+已新增 C1 方法梳理和标明出处/自设计边界的提示词草案；尚未调用 LLM、搜索服务或 MLN 后端。另有 `check.py` 的最小规则检查入口，只用于对齐共享协议并支持明确的 synthetic fixture，不代表临床规则已建立。
 
-## 建议实现文件，尚未创建
+## 实现状态
 
 | 文件/目录 | 建议职责 |
 |---|---|
-| extract.py | 组织检索、摘要、规则生成/评分/迭代；记录所用模板与来源 |
-| prompts/ | 分开保存摘要、初始规则、评分、改写模板；标明原文/自实现及版本 |
-| rules/ | 保存 diagnosis/medication 候选规则及出处、条件、编码、审核状态 |
-| mln.py | 症状转证据，调用实际 MLN 后端，保存学习/推理设置 |
-| check.py | 实现共享 check(case, recommendation, rules) 逻辑入口 |
+| `reports/method-plan.md` | 已完成论文方法表、原文位置、输入输出、偏差和 Alchemy 环境检查记录；没有模拟后端结果 |
+| `prompts/` | 摘要、形式化、评分、迭代模板草案；逐一注明 paper skeleton 或 self-designed |
+| `rules/fixture_rule.json` | 明确虚构的接口样例，不是医学依据，不可进入正式核查 |
+| `mln.py` | 尚未实现；须待谓词/证据映射和真实 MLN 后端可用 |
+| `check.py` | 已实现最小 `check(case, recommendation, rules)`；只输出问题/覆盖/缺失，不改候选 |
+| `tests/test_check.py` | synthetic fixture 的状态分支检查，非医学规则验证 |
+
+## 运行虚构接口检查
+
+在仓库根目录并使用带 Python 3 的环境：
+
+```bash
+PYTHONPATH=src/knowledge python -m unittest discover -s src/knowledge/tests -v
+```
+
+测试固定使用 `synthetic` 编号和 `fixture-drug` 编码。规则带 `data_kind: synthetic`，只能用于同类虚构病例。真实来源规则必须标记 `reviewed` 才会执行；`draft`、无映射、缺少事实或无适用规则均不应显示为已检查。共享 `docs/protocol.md` 仍为草案，字段冻结前真实集成需由 A 确认。
 
 规则模板以 docs/templates/rule.md 为准；共享状态以 docs/protocol.md 为准，不另创第二套规则字段或状态名。
 
@@ -67,4 +78,4 @@ B 的真实编码未确定前，用共享虚构样例检查状态分支；确定
 
 ## 运行说明填写区
 
-待成员补充真实依赖、后端安装、模板使用、规则加载与运行命令。当前已有的 Diaformer 入口和结果在根目录脚本及基线文档中；本模块尚未实现 MLN 或用药核查。
+提示词草案和 C1 差异记录见 `prompts/` 与 `reports/method-plan.md`。虚构核查接口按上方命令运行。Alchemy 当前执行环境检查见方法梳理报告；尚未安装、启动或推理。本模块还没有 BIBM 诊断 MLN 分支、LLM 自动知识提取或真实可用药物规则。

@@ -1,0 +1,25 @@
+{
+  "rule_id": "SYNTH-CHECK-001",
+  "version": "0.1",
+  "kind": "medication",
+  "data_kind": "synthetic",
+  "statement": "Synthetic fixture only: if the explicitly recorded fixture flag is true, flag the matching fixture candidate for review.",
+  "source": {
+    "title": "Synthetic interface fixture",
+    "organization": "Project test fixture",
+    "url": null,
+    "section": "not applicable",
+    "retrieved_at": null
+  },
+  "evidence": "Invented solely to exercise interface branches; not a medical claim.",
+  "required_fields": ["fixture_flag"],
+  "code_mapping": {
+    "drug": {"system": "fixture-drug", "code": "DEMO-1"},
+    "level": "invented fixture code",
+    "mapping_source": "invented for interface test"
+  },
+  "condition": {"field": "fixture_flag", "equals": true},
+  "action": "flag",
+  "review_status": "draft",
+  "review_record": {"reviewer": null, "date": null, "note": "synthetic_fixture only; never load as a real rule"}
+}
